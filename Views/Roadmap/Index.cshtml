@@ -1,0 +1,114 @@
+@model IEnumerable<SkillNavigator.Models.RoadmapStep>
+@using SkillNavigator.Models
+
+@{
+    ViewData["Title"] = "Roadmap";
+
+    var completedSteps = ViewBag.CompletedSteps as List<UserProgress>;
+}
+
+<div class="container py-4 pb-5">
+
+<h2>
+    Career Roadmap
+    <span class="badge bg-primary">@ViewBag.CareerName</span>
+</h2>
+
+@if (!User.IsInRole("Admin"))
+{
+    <h5>Progress: @ViewBag.Progress%</h5>
+
+    <!-- Progress Bar (Students Only) -->
+    <div class="progress mb-4">
+        <div class="progress-bar bg-success"
+             role="progressbar"
+             style="width:@ViewBag.Progress%">
+            @ViewBag.Progress%
+        </div>
+    </div>
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create"
+           asp-route-careerId="@ViewBag.CareerId"
+           class="btn btn-primary">
+            Add Step
+        </a>
+    </p>
+}
+
+<table class="table table-striped table-hover shadow-sm">
+
+<thead>
+<tr>
+
+@if (!User.IsInRole("Admin"))
+{
+<th>Completed</th>
+}
+
+<th>Step</th>
+
+@if (User.IsInRole("Admin"))
+{
+<th>Actions</th>
+}
+
+</tr>
+</thead>
+
+<tbody>
+
+@foreach (var item in Model)
+{
+    var completed = completedSteps != null &&
+                    completedSteps.Any(p => p.RoadmapStepId == item.Id && p.IsCompleted);
+
+<tr>
+
+@if (!User.IsInRole("Admin"))
+{
+<td>
+<form asp-action="ToggleComplete" method="post">
+<input type="hidden" name="stepId" value="@item.Id" />
+
+<input type="checkbox"
+       onchange="this.form.submit()"
+       @(completed ? "checked" : "") />
+</form>
+</td>
+}
+
+<td>
+
+@if (!User.IsInRole("Admin") && completed)
+{
+<span style="text-decoration:line-through">
+@item.StepName
+</span>
+}
+else
+{
+@item.StepName
+}
+
+</td>
+
+@if (User.IsInRole("Admin"))
+{
+<td>
+<a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+<a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+</td>
+}
+
+</tr>
+}
+
+</tbody>
+
+</table>
+
+</div>

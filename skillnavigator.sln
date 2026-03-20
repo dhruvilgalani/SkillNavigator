@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillNavigator", "SkillNavigator.csproj", "{418BF317-7CD2-E8F2-C62B-B17339938F51}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{418BF317-7CD2-E8F2-C62B-B17339938F51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{418BF317-7CD2-E8F2-C62B-B17339938F51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{418BF317-7CD2-E8F2-C62B-B17339938F51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{418BF317-7CD2-E8F2-C62B-B17339938F51}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0D09D78A-042C-448D-A0D9-A2CE73E12E77}
+	EndGlobalSection
+EndGlobal

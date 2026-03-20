@@ -1,0 +1,104 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+
+body{
+background:linear-gradient(135deg,#e0f2fe,#f8fafc);
+}
+
+.register-wrapper{
+min-height:80vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding-bottom:60px;
+margin-top:40px;
+}
+
+.register-card{
+max-width:420px;
+width:100%;
+border:none;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.register-header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.register-header h2{
+font-weight:700;
+}
+
+.register-btn{
+border-radius:8px;
+font-weight:500;
+}
+
+</style>
+
+
+<div class="register-wrapper">
+
+<div class="card register-card p-4">
+
+<div class="register-header">
+<h2>Create Account</h2>
+<p class="text-muted">Join SkillNavigator and start your career journey</p>
+</div>
+
+<form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+<label asp-for="Input.Email" class="form-label"></label>
+<input asp-for="Input.Email" class="form-control" placeholder="Enter email" />
+<span asp-validation-for="Input.Email" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+<label asp-for="Input.Password" class="form-label"></label>
+<input asp-for="Input.Password" class="form-control" placeholder="Enter password" />
+<span asp-validation-for="Input.Password" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+<label asp-for="Input.ConfirmPassword" class="form-label"></label>
+<input asp-for="Input.ConfirmPassword" class="form-control" placeholder="Confirm password" />
+<span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+</div>
+
+<button id="registerSubmit" type="submit" class="btn btn-primary w-100 register-btn">
+Create Account
+</button>
+
+<div class="text-center mt-3">
+
+Already have an account?
+
+<br>
+
+<a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">
+Login here
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+}
